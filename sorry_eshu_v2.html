@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Eshu... 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink:#f4a7b9; --pink-l:#fff0f5; --pink-m:#e891b0; --pink-d:#c0607a;
+  --purple:#c8a0d8; --purple-d:#7a3090;
+  --gold:#f5c842; --green:#6cc96c;
+  --text:#2a1a22; --muted:#8a6070; --bg:#fff8fb; --card:#ffffff; --border:#f0d0dc;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,#ffe4f080 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,#e8d0ff60 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* FLOATERS */
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.floater{position:absolute;animation:floatUp linear infinite;opacity:0;pointer-events:none;filter:blur(.3px)}
+@keyframes floatUp{0%{transform:translateY(105vh) rotate(0deg);opacity:0}10%{opacity:.55}90%{opacity:.3}100%{transform:translateY(-8vh) rotate(360deg);opacity:0}}
+
+.wrap{max-width:660px;margin:0 auto;padding:2rem 1.2rem 7rem;position:relative;z-index:1}
+
+/* HERO */
+.hero{text-align:center;padding:3rem 0 2.5rem}
+.hero-emoji{font-size:90px;display:block;animation:bounce 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 24px rgba(244,167,185,.5))}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.05)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;margin:.6rem 0 .3rem;background:linear-gradient(135deg,#c0607a,#9040b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px}
+.hero p{color:var(--muted);font-size:1.05rem;margin-bottom:1.6rem}
+.sorry-counter{display:inline-flex;align-items:center;gap:10px;background:var(--pink-l);border:1.5px solid var(--pink);border-radius:999px;padding:8px 22px;font-size:.92rem;color:#8a2040;box-shadow:0 4px 16px rgba(244,167,185,.25)}
+.sorry-counter b{font-size:1.15rem;color:var(--pink-d)}
+
+/* NAV DOTS */
+.nav{display:flex;justify-content:center;gap:8px;margin-bottom:2rem;flex-wrap:wrap}
+.ndot{padding:6px 16px;border-radius:999px;border:1px solid var(--border);font-size:.82rem;cursor:pointer;background:#fff;color:var(--muted);transition:all .2s;text-decoration:none}
+.ndot:hover{background:var(--pink-l);border-color:var(--pink);color:var(--pink-d)}
+
+/* SECTION LABEL */
+.slabel{font-size:.69rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 .9rem;display:flex;align-items:center;gap:8px}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;margin-bottom:1rem;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(244,167,185,.18)}
+
+/* MOOD */
+.mood-labels{display:flex;justify-content:space-between;font-size:.83rem;color:var(--muted);margin-bottom:.6rem}
+.track{height:16px;background:#f5e0ea;border-radius:999px;overflow:hidden;cursor:pointer;border:1px solid #f0c8d8;position:relative}
+.fill{height:100%;background:linear-gradient(90deg,#ffccd8,#e060a0);border-radius:999px;transition:width .35s cubic-bezier(.34,1.56,.64,1)}
+#moodMsg{text-align:center;margin-top:.8rem;font-size:.92rem;color:var(--muted);min-height:1.5em;font-style:italic}
+
+/* LETTER */
+.letter{background:linear-gradient(135deg,#fff9fb,#fdf0ff);border:1.5px dashed var(--pink);border-radius:var(--r);padding:2.2rem 1.8rem 1.8rem;margin-bottom:1rem;font-size:.97rem;line-height:2.1;position:relative;box-shadow:0 4px 24px rgba(244,167,185,.12)}
+.letter-stamp{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:40px;animation:wiggle 2.5s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(200,100,150,.3))}
+@keyframes wiggle{0%,100%{transform:translateX(-50%) rotate(-7deg)}50%{transform:translateX(-50%) rotate(7deg)}}
+
+/* CHIPS */
+.chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.6rem}
+.chip{background:#fff;border:1px solid var(--border);border-radius:14px;padding:.85rem 1rem;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .25s;user-select:none;box-shadow:0 2px 8px rgba(244,167,185,.08)}
+.chip:hover{background:var(--pink-l);border-color:var(--pink);transform:scale(1.04) translateY(-1px);box-shadow:0 6px 20px rgba(244,167,185,.22)}
+.chip.popped{background:var(--pink-l);border-color:var(--pink-m);animation:popIn .35s ease}
+@keyframes popIn{0%{transform:scale(0) rotate(-10deg)}60%{transform:scale(1.18) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+.chip-icon{font-size:1.4rem}
+.chip-reveal{display:none;font-size:.8rem;color:var(--pink-d);margin-top:.2rem;font-style:italic}
+.chip.popped .chip-reveal{display:block}
+
+/* GAMES */
+.game-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;margin-bottom:1rem;box-shadow:0 4px 24px rgba(244,167,185,.1)}
+.tabs{display:flex;gap:7px;margin-bottom:1.3rem;flex-wrap:wrap}
+.tab{padding:7px 18px;border-radius:999px;border:1px solid var(--border);font-size:.85rem;cursor:pointer;background:#fff;color:var(--muted);transition:all .18s;font-family:'DM Sans',sans-serif;font-weight:400}
+.tab.on{background:linear-gradient(135deg,var(--pink),var(--pink-m));border-color:var(--pink-m);color:#fff;font-weight:500;box-shadow:0 4px 12px rgba(232,145,176,.35)}
+.panel{display:none}.panel.on{display:block;animation:slideIn .3s ease}
+@keyframes slideIn{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+.stats{display:flex;gap:8px;justify-content:center;margin-bottom:1rem;flex-wrap:wrap}
+.pill{padding:5px 16px;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:.82rem;box-shadow:0 2px 6px rgba(244,167,185,.1)}
+
+/* CATCH */
+#catchGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:0 auto .9rem}
+.cell{aspect-ratio:1;border-radius:12px;background:#fff5f8;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;user-select:none;transition:transform .1s,background .15s;box-shadow:0 2px 6px rgba(244,167,185,.08)}
+.cell:active{transform:scale(.82)}
+.cell.yay{background:#d4f7d4;border-color:var(--green);animation:popIn .25s ease}
+.cell.boom{background:#ffd6d6;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* MEMORY */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:330px;margin:0 auto .9rem}
+.mc{aspect-ratio:1;border-radius:12px;background:#fff5f8;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;user-select:none;transition:all .25s;box-shadow:0 2px 6px rgba(244,167,185,.08)}
+.mc.flip{background:var(--pink-l);border-color:var(--pink);transform:scale(1.06)}
+.mc.done{background:#d4f7d4;border-color:var(--green);cursor:default;transform:scale(1)}
+
+/* QUIZ */
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.qo{padding:.7rem 1rem;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:.87rem;cursor:pointer;text-align:left;transition:all .2s;font-family:'DM Sans',sans-serif;line-height:1.4}
+.qo:hover{background:var(--pink-l);border-color:var(--pink);transform:scale(1.02)}
+.qo.ok{background:#d4f7d4;border-color:var(--green);color:#1a5c1a}
+.qo.no{background:#ffd6d6;border-color:#e08080;color:#6b1a1a}
+
+/* WORD SEARCH GAME */
+#wsGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:340px;margin:0 auto .8rem;user-select:none}
+.wc{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;border-radius:6px;cursor:pointer;background:#fff5f8;border:1px solid var(--border);transition:all .15s;text-transform:uppercase;color:var(--text)}
+.wc.sel{background:var(--pink-l);border-color:var(--pink);color:var(--pink-d)}
+.wc.found{background:linear-gradient(135deg,#d4f7d4,#b8f0b8);border-color:var(--green);color:#1a5c1a}
+.word-list{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:.8rem}
+.word-tag{padding:3px 12px;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:.8rem;color:var(--muted)}
+.word-tag.found{background:#d4f7d4;border-color:var(--green);color:#1a5c1a;text-decoration:line-through}
+
+/* BUTTONS */
+.btn{padding:.6rem 1.8rem;border-radius:999px;border:none;font-size:.92rem;cursor:pointer;font-weight:500;font-family:'DM Sans',sans-serif;transition:all .18s}
+.btn:hover{opacity:.9;transform:scale(1.04)}
+.btn-pink{background:linear-gradient(135deg,var(--pink),var(--pink-m));color:#fff;box-shadow:0 4px 14px rgba(232,145,176,.35)}
+.btn-green{background:linear-gradient(135deg,#c8f5c8,#a0e8a0);color:#1a5c1a;box-shadow:0 4px 14px rgba(108,201,108,.25)}
+.btn-sm{padding:.42rem 1.1rem;font-size:.83rem}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:28px}
+.ti{position:relative;margin-bottom:1.3rem}
+.ti:last-child{margin-bottom:0}
+.tdot{position:absolute;left:-22px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--pink);border:2.5px solid var(--pink-m);box-shadow:0 0 0 3px rgba(244,167,185,.2)}
+.tbar{position:absolute;left:-16px;top:20px;width:2px;background:linear-gradient(to bottom,var(--pink),#f4d0da);bottom:-10px}
+.ti:last-child .tbar{display:none}
+.ttitle{font-weight:600;font-size:.96rem;margin-bottom:.25rem}
+.tsub{color:var(--muted);font-size:.88rem;line-height:1.7}
+.ti.guilt .tdot{background:var(--purple);border-color:#9050b0;box-shadow:0 0 0 3px rgba(200,160,216,.2)}
+.ti.guilt .ttitle{color:var(--purple-d)}
+.guilt-box{margin-top:.6rem;background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border:1px solid #d8b8f0;border-radius:12px;padding:1rem 1.1rem;font-size:.88rem;line-height:1.75;color:#4a2060}
+
+/* PROMISE BOX */
+.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.5rem}
+.promise-card{background:linear-gradient(135deg,#fff5f8,var(--pink-l));border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center;transition:transform .2s}
+.promise-card:hover{transform:translateY(-3px)}
+.promise-card .icon{font-size:2rem;margin-bottom:.4rem}
+.promise-card .ptitle{font-weight:600;font-size:.9rem;margin-bottom:.2rem}
+.promise-card .psub{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* VERDICT */
+.verdict{background:linear-gradient(135deg,#fff5f8,#f8f0ff);border:1px solid var(--border);border-radius:var(--r);padding:2rem;text-align:center;box-shadow:0 8px 32px rgba(244,167,185,.15)}
+.verdict h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:.5rem;color:var(--pink-d)}
+.verdict p{color:var(--muted);font-size:.93rem;margin-bottom:1.4rem}
+.frow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-no{padding:.6rem 1.4rem;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--muted);font-size:.88rem;cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif;position:relative}
+.forgiven-banner{display:none;margin-top:1.3rem;font-family:'Playfair Display',serif;font-size:1.4rem;color:#1a8040;animation:bounce 1s ease-in-out infinite}
+
+/* STAR RATING */
+.stars-row{display:flex;justify-content:center;gap:8px;margin:1rem 0 .5rem}
+.star{font-size:2rem;cursor:pointer;transition:transform .2s;filter:grayscale(1);opacity:.4}
+.star.lit{filter:grayscale(0);opacity:1;transform:scale(1.2);animation:starPop .3s ease}
+@keyframes starPop{0%{transform:scale(1.5)}100%{transform:scale(1.2)}}
+#starMsg{text-align:center;font-size:.9rem;color:var(--muted);min-height:1.4em;font-style:italic}
+
+/* CONFETTI */
+.cp{position:fixed;pointer-events:none;z-index:9999;top:-12px;border-radius:3px;animation:floatUp linear forwards}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero reveal">
+  <span class="hero-emoji">🥺</span>
+  <h1>Hey Eshu...</h1>
+  <p>Official sorry page. No cap. 100% genuine guilt inside.</p>
+  <div class="sorry-counter">Total sorries unlocked: <b id="gs">0</b> 🙏</div>
+</div>
+
+<!-- NAV -->
+<div class="nav reveal">
+  <a class="ndot" href="#mood">😤 Mood</a>
+  <a class="ndot" href="#letter">💌 Letter</a>
+  <a class="ndot" href="#games">🎮 Games</a>
+  <a class="ndot" href="#timeline">📅 Timeline</a>
+  <a class="ndot" href="#promises">🌸 Promises</a>
+  <a class="ndot" href="#verdict">🧑‍⚖️ Verdict</a>
+</div>
+
+<!-- MOOD -->
+<div id="mood"></div>
+<p class="slabel reveal">😤 mood check — how angry is she?</p>
+<div class="card reveal">
+  <div class="mood-labels"><span>😇 not mad at all</span><span>plotting revenge 😤</span></div>
+  <div class="track" onclick="setMood(event)"><div class="fill" id="mf" style="width:82%"></div></div>
+  <div id="moodMsg">Very angry. I fully deserve this. 😭</div>
+</div>
+
+<!-- STAR RATING -->
+<p class="slabel reveal">⭐ rate how bad i messed up</p>
+<div class="card reveal" style="text-align:center">
+  <div style="font-size:.9rem;color:var(--muted);margin-bottom:.4rem">Tap the stars honestly 👇</div>
+  <div class="stars-row" id="starsRow">
+    <span class="star" onclick="rateStar(1)">⭐</span>
+    <span class="star" onclick="rateStar(2)">⭐</span>
+    <span class="star" onclick="rateStar(3)">⭐</span>
+    <span class="star" onclick="rateStar(4)">⭐</span>
+    <span class="star" onclick="rateStar(5)">⭐</span>
+  </div>
+  <div id="starMsg">be honest...</div>
+</div>
+
+<!-- LETTER -->
+<div id="letter"></div>
+<p class="slabel reveal">💌 the real apology letter</p>
+<div class="letter reveal">
+  <div class="letter-stamp">💌</div>
+  <br>
+  Dear Eshika (my Eshu),<br><br>
+  Okay I know what I did. And I know "sorry" feels like a small word right now. But hear me out for exactly 30 seconds.<br><br>
+  You're the bestie who hypes me up when I'm down, who listens to my chaotic 2am thoughts, who shows up even when it's inconvenient. That's not common. That's <em>you</em>.<br><br>
+  I messed up. I own it fully. No excuses. And I'd rather embarrass myself on a whole website than lose you over something this dumb. 🫠<br><br>
+  I've been thinking about it nonstop — not in a "damage control" way, but in a genuine "wow I actually hurt my person and that's not okay" way. You deserved better. You always do.<br><br>
+  I promise to do better. Actually do better. Not just say it.<br><br>
+  — Your dumb but very-in-love-with-our-friendship bestie 🤍
+</div>
+
+<!-- REASONS -->
+<p class="slabel reveal">💅 evidence i'm a great bestie otherwise</p>
+<div class="chip-grid reveal">
+  <div class="chip" onclick="popChip(this,'I literally never sleep before making sure you\'re okay 🤍')"><span class="chip-icon">🧠</span><div><div>Never judge your 3am thoughts</div><div class="chip-reveal"></div></div></div>
+  <div class="chip" onclick="popChip(this,'Even when you\'re wrong I\'m like \'omg yes slay\' 🎤')"><span class="chip-icon">🎤</span><div><div>Hype you up even when wrong</div><div class="chip-reveal"></div></div></div>
+  <div class="chip" onclick="popChip(this,'Free 24/7 emotional support, always 🫂')"><span class="chip-icon">🫂</span><div><div>Free therapist, 24/7</div><div class="chip-reveal"></div></div></div>
+  <div class="chip" onclick="popChip(this,'Not one secret has left my mouth 🤫')"><span class="chip-icon">🤫</span><div><div>Kept ALL your secrets</div><div class="chip-reveal"></div></div></div>
+  <div class="chip" onclick="popChip(this,'Certified laugh supplier, no one does it like me 😂')"><span class="chip-icon">😂</span><div><div>Nobody makes you laugh like me</div><div class="chip-reveal"></div></div></div>
+  <div class="chip" onclick="popChip(this,'First one in the comments always 💅')"><span class="chip-icon">💅</span><div><div>Always gas you up first</div><div class="chip-reveal"></div></div></div>
+</div>
+<div style="font-size:.8rem;color:var(--muted);text-align:center;margin:.4rem 0 1.6rem">tap each one to unlock 💕</div>
+
+<!-- GAMES -->
+<div id="games"></div>
+<p class="slabel reveal">🎮 play games to vent (or just enjoy)</p>
+<div class="game-box reveal">
+  <div class="tabs">
+    <div class="tab on" onclick="switchTab('catch',this)">🙏 Catch Sorry</div>
+    <div class="tab" onclick="switchTab('mem',this)">💕 Memory</div>
+    <div class="tab" onclick="switchTab('quiz',this)">📝 Quiz</div>
+    <div class="tab" onclick="switchTab('ws',this)">🔍 Word Hunt</div>
+  </div>
+
+  <!-- CATCH -->
+  <div class="panel on" id="panel-catch">
+    <div style="font-size:.85rem;color:var(--muted);margin-bottom:.8rem;text-align:center">Catch 🙏 sorries — dodge 💔 oops! Miss a sorry = lose a life!</div>
+    <div class="stats">
+      <span class="pill">Score: <b id="cs">0</b></span>
+      <span class="pill">Lives: <b id="cl">❤️❤️❤️</b></span>
+      <span class="pill">Time: <b id="ct">30s</b></span>
+    </div>
+    <div id="catchGrid"></div>
+    <div style="text-align:center;font-size:.88rem;color:var(--muted);min-height:1.3em;margin-bottom:.7rem" id="cmsg"></div>
+    <div style="text-align:center"><button class="btn btn-pink btn-sm" id="cbtn" onclick="startCatch()">▶ Start!</button></div>
+  </div>
+
+  <!-- MEMORY -->
+  <div class="panel" id="panel-mem">
+    <div style="font-size:.85rem;color:var(--muted);margin-bottom:.8rem;text-align:center">Match the pairs! Each match = 3 sorries 💕</div>
+    <div class="stats">
+      <span class="pill">Moves: <b id="mm">0</b></span>
+      <span class="pill">Pairs: <b id="mp">0</b>/8</span>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+    <div style="text-align:center;margin-top:.6rem"><button class="btn btn-pink btn-sm" onclick="initMem()">↺ Restart</button></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="panel" id="panel-quiz">
+    <div style="font-size:.85rem;color:var(--muted);margin-bottom:.8rem;text-align:center">How well do you know your bestie? 👀</div>
+    <div class="stats">
+      <span class="pill">Q <b id="qn">1</b>/6</span>
+      <span class="pill">Score: <b id="qsc">0</b></span>
+    </div>
+    <div id="qa"></div>
+  </div>
+
+  <!-- WORD HUNT -->
+  <div class="panel" id="panel-ws">
+    <div style="font-size:.85rem;color:var(--muted);margin-bottom:.8rem;text-align:center">Find hidden words! Drag to select letters 🔍</div>
+    <div class="word-list" id="wordList"></div>
+    <div id="wsGrid"></div>
+    <div style="text-align:center;font-size:.87rem;color:var(--muted);min-height:1.2em;margin-bottom:.6rem" id="wsmsg"></div>
+    <div style="text-align:center"><button class="btn btn-pink btn-sm" onclick="initWS()">↺ New Game</button></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div id="timeline"></div>
+<p class="slabel reveal">📅 a timeline of me being sorry</p>
+<div class="card reveal">
+  <div class="tl">
+    <div class="ti">
+      <div class="tdot"></div><div class="tbar"></div>
+      <div class="ttitle">The moment it happened 😬</div>
+      <div class="tsub">I did the thing. Immediately felt a knot in my stomach.</div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div><div class="tbar"></div>
+      <div class="ttitle">5 mins later — denial</div>
+      <div class="tsub">"It's fine. She won't even notice." (She noticed. She always does.)</div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div><div class="tbar"></div>
+      <div class="ttitle">1 hour later — full panic 😰</div>
+      <div class="tsub">Full spiral mode. Texted three times. No reply. Pacing around like a complete idiot.</div>
+    </div>
+    <div class="ti guilt">
+      <div class="tdot"></div><div class="tbar"></div>
+      <div class="ttitle">Then — guilt hit different 💜</div>
+      <div class="tsub">Couldn't sleep. Couldn't focus. Kept replaying everything on loop.</div>
+      <div class="guilt-box">I felt genuinely, deeply guilty — not the "oops got caught" kind, but the kind that sits heavy in your chest because you know you hurt someone who actually matters to you. A basic "sorry lol" text felt like an insult. You deserved a real apology — something that shows I actually thought about it and I actually care. So I sat down and built this whole thing. Because you're worth that effort. 💜</div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div><div class="tbar"></div>
+      <div class="ttitle">Right now — this entire website 🖥️</div>
+      <div class="tsub">Built an entire sorry site with games and letters and confetti. Clearly in full regret mode. Zero shame.</div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="ttitle">After you forgive me — glow up era together 🌸</div>
+      <div class="tsub">Back to being unstoppable besties. Manifesting this with everything I have.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMISES -->
+<div id="promises"></div>
+<p class="slabel reveal">🌸 my actual promises to you</p>
+<div class="promise-grid reveal">
+  <div class="promise-card">
+    <div class="icon">👂</div>
+    <div class="ptitle">I will listen better</div>
+    <div class="psub">Not just hear — actually listen to what you're saying and feeling</div>
+  </div>
+  <div class="promise-card">
+    <div class="icon">🚫</div>
+    <div class="ptitle">Never repeat this</div>
+    <div class="psub">What happened won't happen again. That's a real promise, not just words</div>
+  </div>
+  <div class="promise-card">
+    <div class="icon">💬</div>
+    <div class="ptitle">Better communication</div>
+    <div class="psub">I'll talk to you instead of letting things go sideways</div>
+  </div>
+  <div class="promise-card">
+    <div class="icon">💖</div>
+    <div class="ptitle">Always show up</div>
+    <div class="psub">Because you always show up for me, and you deserve the same back</div>
+  </div>
+</div>
+
+<!-- VERDICT -->
+<div id="verdict"></div>
+<p class="slabel reveal">🧑‍⚖️ the final verdict</p>
+<div class="verdict reveal">
+  <h2>So Eshu... are we good? 🥺</h2>
+  <p>One tap to end my suffering. You know you want to. The confetti is ready.</p>
+  <div class="frow">
+    <button class="btn btn-green" onclick="forgiven()">Yes, forgiven! 💚</button>
+    <button class="btn-no" id="nbtn" onmouseover="dodge()" onclick="dodge()">Absolutely not 😤</button>
+  </div>
+  <div id="fbanner" class="forgiven-banner">🎉 ESHU FORGAVE ME! WE'RE BACK BESTIE! BEST PERSON IN THE UNIVERSE! 💕🎊💕</div>
+</div>
+
+</div>
+<script>
+var G=0;
+function addS(n){G+=n;document.getElementById('gs').textContent=G;}
+
+// BG
+(function(){
+  var c=document.getElementById('stars'),em=['💕','🌸','💖','✨','🤍','💗','🩷','⭐','🎀','🌺'];
+  for(var i=0;i<28;i++){
+    var el=document.createElement('div');el.className='floater';
+    el.textContent=em[Math.floor(Math.random()*em.length)];
+    el.style.cssText='left:'+Math.random()*100+'%;font-size:'+(10+Math.random()*16)+'px;animation-duration:'+(8+Math.random()*14)+'s;animation-delay:'+(Math.random()*16)+'s';
+    c.appendChild(el);
+  }
+})();
+
+// SCROLL REVEAL
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+
+// MOOD
+var mms=['😊 Barely even mad! See? We\'re basically fine!','😅 A little annoyed. That\'s fair, I get it.','😬 Okay yes I messed up. I know.','😤 Very angry. I fully deserve this. 😭','💀 MAXIMUM RAGE. I will fix absolutely everything!!'];
+function setMood(e){
+  var r=e.currentTarget.getBoundingClientRect(),p=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));
+  document.getElementById('mf').style.width=p+'%';
+  document.getElementById('moodMsg').textContent=mms[Math.min(4,Math.floor(p/25))];
+}
+
+// STAR RATING
+var smgs=['1 star? Okay I deserve that 😭','2 stars... still really bad ngl','3 stars — middle ground. I\'ll take it!','4 stars — so you admit it\'s not that bad 👀','5 stars!! Okay I\'m the worst. I know. Still sorry!! 🥺'];
+function rateStar(n){
+  document.querySelectorAll('.star').forEach(function(s,i){s.classList.toggle('lit',i<n);});
+  document.getElementById('starMsg').textContent=smgs[n-1];
+  addS(n);
+}
+
+// CHIPS
+function popChip(el,msg){
+  if(el.classList.contains('popped'))return;
+  el.classList.add('popped');addS(1);
+  el.querySelector('.chip-reveal').textContent=msg;
+}
+
+// TAB SWITCH
+function switchTab(name,tab){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  document.getElementById('panel-'+name).classList.add('on');
+  tab.classList.add('on');
+}
+
+// CATCH GAME
+var cRun=false,cScore=0,cLives=3,cTime=0,cIv,cTmr,cActive=-1;
+function buildGrid(){
+  var g=document.getElementById('catchGrid');g.innerHTML='';
+  for(var i=0;i<15;i++){
+    var d=document.createElement('div');d.className='cell';d.textContent='🌸';d.dataset.i=i;
+    d.onclick=function(){hitC(this);};g.appendChild(d);
+  }
+}
+function livesStr(n){return n>0?'❤️'.repeat(n):'💔';}
+function hitC(el){
+  if(!cRun||parseInt(el.dataset.i)!==cActive)return;
+  cScore++;document.getElementById('cs').textContent=cScore;addS(1);
+  el.classList.add('yay');el.textContent='✨';
+  setTimeout(function(){el.classList.remove('yay');el.textContent='🌸';},280);
+  clrA();spawnM();
+}
+function clrA(){if(cActive>=0){var c=document.querySelectorAll('.cell');if(c[cActive])c[cActive].textContent='🌸';cActive=-1;}}
+function spawnM(){
+  clrA();
+  var cells=document.querySelectorAll('.cell'),t=Math.random()<0.65?'🙏':'💔',idx=Math.floor(Math.random()*15);
+  cActive=idx;cells[idx].textContent=t;
+  clearTimeout(cIv);
+  var speed=Math.max(500,850-cScore*18);
+  cIv=setTimeout(function(){
+    if(cRun&&cActive===idx){
+      if(t==='🙏'){cLives--;document.getElementById('cl').textContent=livesStr(cLives);cells[idx].classList.add('boom');setTimeout(function(){cells[idx].classList.remove('boom');cells[idx].textContent='🌸';},280);}
+      cActive=-1;spawnM();if(cLives<=0)endC();
+    }
+  },speed);
+}
+function startCatch(){
+  cScore=0;cLives=3;cTime=30;cRun=true;
+  document.getElementById('cs').textContent=0;document.getElementById('cl').textContent=livesStr(3);
+  document.getElementById('cmsg').textContent='';document.getElementById('cbtn').disabled=true;document.getElementById('cbtn').textContent='Playing...';
+  buildGrid();spawnM();
+  cTmr=setInterval(function(){cTime--;document.getElementById('ct').textContent=cTime+'s';if(cTime<=0)endC();},1000);
+}
+function endC(){
+  cRun=false;clearInterval(cTmr);clearTimeout(cIv);clrA();
+  document.getElementById('ct').textContent='0s';document.getElementById('cbtn').disabled=false;document.getElementById('cbtn').textContent='▶ Play Again!';
+  var s=cScore;addS(Math.floor(s/3));
+  document.getElementById('cmsg').textContent=s>=18?'WOW '+s+'!! You\'re incredible! Forgive me??':s>=10?s+' catches! Not bad... forgive me now? 🥺':'Only '+s+'? Maybe softening up already 👀';
+}
+buildGrid();
+
+// MEMORY
+var mEm=['💕','🌸','💖','✨','🎀','🌻','🦋','🍭'],mSt={f:[],m:[],lock:false,mv:0,pr:0};
+function initMem(){
+  var arr=mEm.concat(mEm);
+  for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}
+  mSt={f:[],m:[],lock:false,mv:0,pr:0};
+  document.getElementById('mm').textContent=0;document.getElementById('mp').textContent=0;
+  var g=document.getElementById('mgrid');g.innerHTML='';
+  arr.forEach(function(em,i){
+    var c=document.createElement('div');c.className='mc';c.textContent='❓';c.dataset.i=i;c.dataset.e=em;
+    c.onclick=function(){flipM(this);};g.appendChild(c);
+  });
+}
+function flipM(el){
+  if(mSt.lock)return;var idx=parseInt(el.dataset.i);
+  if(mSt.f.includes(idx)||mSt.m.includes(idx))return;
+  el.classList.add('flip');el.textContent=el.dataset.e;mSt.f.push(idx);
+  if(mSt.f.length===2){
+    mSt.mv++;document.getElementById('mm').textContent=mSt.mv;mSt.lock=true;
+    var cs=document.querySelectorAll('.mc'),a=mSt.f[0],b=mSt.f[1];
+    if(cs[a].dataset.e===cs[b].dataset.e){
+      cs[a].classList.add('done');cs[b].classList.add('done');
+      mSt.m.push(a,b);mSt.pr++;document.getElementById('mp').textContent=mSt.pr;addS(3);
+      mSt.f=[];mSt.lock=false;
+      if(mSt.pr===8)setTimeout(function(){document.getElementById('mm').textContent='🎉 Done in '+mSt.mv+' moves!';},200);
+    } else {
+      setTimeout(function(){cs[a].classList.remove('flip');cs[a].textContent='❓';cs[b].classList.remove('flip');cs[b].textContent='❓';mSt.f=[];mSt.lock=false;},700);
+    }
+  }
+}
+initMem();
+
+// QUIZ
+var qd=[
+  {q:'What does a real bestie do at 3am?',o:['Sleep like normal','Answer texts IMMEDIATELY 📱','Judge you','Ghost you'],a:1},
+  {q:'Bestie gets a bad haircut. You:',o:['"OMG iconic!!" 💕','That\'s... interesting','Lol no','Honest truth + still hype them'],a:3},
+  {q:'Bestie builds a WHOLE sorry website. You:',o:['Ignore it','Think it\'s cringe','Cry happy tears 😭','Forward to everyone'],a:2},
+  {q:'Best way to fix a bestie fight?',o:['Wait 10 years','Passive aggressive','Honest convo + memes 💬','Pretend it never happened'],a:2},
+  {q:'Your bestie is having a bad day. You:',o:['Send a meme immediately','Show up unannounced with snacks','Call them right away','All of the above 💕'],a:3},
+  {q:'How many chances does a real bestie deserve?',o:['Zero','One','Infinite if actually sorry 💕','Depends on snacks'],a:2}
+];
+var qi=0,qsc=0;
+function renderQ(){
+  if(qi>=qd.length){
+    document.getElementById('qa').innerHTML='<div style="text-align:center;padding:1rem"><div style="font-size:1.15rem;font-weight:600;margin-bottom:.5rem">You scored '+qsc+'/6! 🎉</div><div style="color:var(--muted);font-size:.9rem;margin-bottom:.8rem">'+(qsc>=5?'PERFECT! You\'re the expert! Now forgive me? 🥺':qsc>=3?'Great score! You clearly get it. Sorries accepted? 💕':'Still sorry no matter the score!!')+'</div><button class="btn btn-pink btn-sm" onclick="qi=0;qsc=0;document.getElementById(\'qn\').textContent=1;document.getElementById(\'qsc\').textContent=0;renderQ()">↺ Play again</button></div>';
+    return;
+  }
+  var d=qd[qi],h='<div style="font-weight:600;font-size:.95rem;margin-bottom:.9rem;line-height:1.5">'+d.q+'</div><div class="qopts">';
+  d.o.forEach(function(o,i){h+='<button class="qo" onclick="ansQ('+i+','+d.a+',this)">'+o+'</button>';});
+  document.getElementById('qa').innerHTML=h+'</div>';
+  document.getElementById('qn').textContent=qi+1;
+}
+function ansQ(c,a,el){
+  document.querySelectorAll('.qo').forEach(function(b){b.disabled=true;});
+  el.classList.add(c===a?'ok':'no');
+  if(c===a){qsc++;document.getElementById('qsc').textContent=qsc;addS(4);}
+  else document.querySelectorAll('.qo')[a].classList.add('ok');
+  qi++;setTimeout(renderQ,900);
+}
+renderQ();
+
+// WORD SEARCH
+var wsWords=['SORRY','ESHU','BESTIE','FORGIVE','LOVE','SORRY'],wsGrid=[],wsFound=[],wsSel=[],wsDragging=false;
+var wsWords2=['SORRY','ESHU','BESTIE','FORGIVE','LOVE','FRIEND'];
+var wsSize=10;
+function initWS(){
+  wsFound=[];wsSel=[];
+  var grid=[];
+  for(var r=0;r<wsSize;r++){grid.push([]);for(var c=0;c<wsSize;c++)grid[r].push('');}
+  var placed=[];
+  wsWords2.forEach(function(word){
+    var attempts=0,ok=false;
+    while(!ok&&attempts<200){
+      attempts++;
+      var dir=Math.floor(Math.random()*3);// 0=horiz,1=vert,2=diag
+      var row=Math.floor(Math.random()*wsSize),col=Math.floor(Math.random()*wsSize);
+      var fits=true;
+      for(var i=0;i<word.length;i++){
+        var nr=row+(dir===1||dir===2?i:0),nc=col+(dir===0||dir===2?i:0);
+        if(nr>=wsSize||nc>=wsSize){fits=false;break;}
+        if(grid[nr][nc]!==''&&grid[nr][nc]!==word[i]){fits=false;break;}
+      }
+      if(fits){
+        var cells2=[];
+        for(var i=0;i<word.length;i++){
+          var nr=row+(dir===1||dir===2?i:0),nc=col+(dir===0||dir===2?i:0);
+          grid[nr][nc]=word[i];cells2.push(nr*wsSize+nc);
+        }
+        placed.push({word:word,cells:cells2});ok=true;
+      }
+    }
+  });
+  var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(var r=0;r<wsSize;r++)for(var c=0;c<wsSize;c++)if(grid[r][c]==='')grid[r][c]=alpha[Math.floor(Math.random()*alpha.length)];
+  wsGrid=grid;
+  var g=document.getElementById('wsGrid');g.innerHTML='';
+  for(var r=0;r<wsSize;r++)for(var c=0;c<wsSize;c++){
+    var el=document.createElement('div');el.className='wc';el.textContent=grid[r][c];el.dataset.idx=r*wsSize+c;
+    el.addEventListener('mousedown',function(e){wsDragging=true;wsSel=[];startSel(this);e.preventDefault();});
+    el.addEventListener('mouseover',function(){if(wsDragging)contSel(this);});
+    el.addEventListener('touchstart',function(e){wsDragging=true;wsSel=[];startSel(this);e.preventDefault();},{passive:false});
+    el.addEventListener('touchmove',function(e){var t=e.touches[0],el2=document.elementFromPoint(t.clientX,t.clientY);if(el2&&el2.classList.contains('wc'))contSel(el2);e.preventDefault();},{passive:false});
+    g.appendChild(el);
+  }
+  document.addEventListener('mouseup',endSel);
+  document.addEventListener('touchend',endSel);
+  var wl=document.getElementById('wordList');wl.innerHTML='';
+  wsWords2.forEach(function(w){var d=document.createElement('div');d.className='word-tag';d.textContent=w;d.id='wt-'+w;wl.appendChild(d);});
+  document.getElementById('wsmsg').textContent='';
+  wsFound=[];placed.forEach(function(p){p.placed=true;});window.wsPlaced=placed;
+}
+function startSel(el){wsSel=[parseInt(el.dataset.idx)];highlightSel();}
+function contSel(el){var idx=parseInt(el.dataset.idx);if(!wsSel.includes(idx)){wsSel.push(idx);highlightSel();}}
+function highlightSel(){
+  document.querySelectorAll('.wc:not(.found)').forEach(function(c){c.classList.remove('sel');});
+  wsSel.forEach(function(idx){var c=document.querySelector('.wc[data-idx="'+idx+'"]');if(c&&!c.classList.contains('found'))c.classList.add('sel');});
+}
+function endSel(){
+  if(!wsDragging)return;wsDragging=false;
+  var letters=wsSel.map(function(idx){return document.querySelector('.wc[data-idx="'+idx+'"]').textContent;}).join('');
+  var found=false;
+  if(window.wsPlaced)window.wsPlaced.forEach(function(p){
+    if(wsFound.includes(p.word))return;
+    var same=p.cells.length===wsSel.length&&p.cells.every(function(c,i){return c===wsSel[i];});
+    var rev=p.cells.length===wsSel.length&&p.cells.every(function(c,i){return c===wsSel[wsSel.length-1-i];});
+    if(same||rev){
+      wsFound.push(p.word);found=true;
+      p.cells.forEach(function(idx){var el=document.querySelector('.wc[data-idx="'+idx+'"]');if(el){el.classList.remove('sel');el.classList.add('found');}});
+      var tag=document.getElementById('wt-'+p.word);if(tag)tag.classList.add('found');
+      addS(5);document.getElementById('wsmsg').textContent='Found "'+p.word+'"! +5 sorries 🎉';
+      if(wsFound.length===wsWords2.length)document.getElementById('wsmsg').textContent='🎉 All words found! You\'re amazing Eshu!!';
+    }
+  });
+  if(!found){document.querySelectorAll('.wc.sel').forEach(function(c){c.classList.remove('sel');});wsSel=[];}
+}
+initWS();
+
+// DODGE
+var nc=0;
+function dodge(){
+  nc++;var b=document.getElementById('nbtn');
+  b.style.transform='translate('+((Math.random()-.5)*150)+'px,'+((Math.random()-.5)*80)+'px)';
+  if(nc>=5)b.style.display='none';
+}
+
+// FORGIVEN
+function forgiven(){
+  confetti();addS(15);
+  document.getElementById('fbanner').style.display='block';
+  document.querySelector('.frow').style.display='none';
+}
+function confetti(){
+  var cols=['#ffb6c1','#ffd700','#90ee90','#87ceeb','#dda0dd','#ffa07a','#98fb98','#fffacd','#ffccd8','#c8a0ff'];
+  for(var i=0;i<150;i++){
+    var el=document.createElement('div');el.className='cp';
+    el.style.cssText='left:'+Math.random()*100+'vw;background:'+cols[Math.floor(Math.random()*cols.length)]+';width:'+(5+Math.random()*10)+'px;height:'+(5+Math.random()*10)+'px;border-radius:'+(Math.random()>0.5?'50%':'3px')+';animation-duration:'+(1.5+Math.random()*3)+'s;animation-delay:'+Math.random()*0.8+'s';
+    document.body.appendChild(el);setTimeout(function(){el.remove();},6000);
+  }
+}
+</script>
+</body>
+</html>
